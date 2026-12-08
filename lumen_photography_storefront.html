@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMEN | Precision Optical & Camera Systems</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono for technical specs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        lumen: {
+                            amber: '#E58E26',
+                            gold: '#F59E0B',
+                            obsidian: '#0A0A0C',
+                            charcoal: '#141418',
+                            slate: '#1E1E24',
+                            silver: '#E2E4E9',
+                            paper: '#F8F9FA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for sleek gallery aesthetic */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+        .lens-flare-bg {
+            background: radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.14) 0%, rgba(59, 130, 246, 0.06) 35%, transparent 70%);
+        }
+        .dark .lens-flare-bg {
+            background: radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.18) 0%, rgba(56, 189, 248, 0.08) 40%, transparent 72%);
+        }
+        .aperture-spin {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .aperture-spin {
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="bg-lumen-paper text-zinc-900 dark:bg-lumen-obsidian dark:text-zinc-100 font-sans antialiased transition-colors duration-300 selection:bg-amber-500 selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-zinc-900 dark:bg-zinc-950 text-zinc-300 text-xs py-2 px-4 border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                <span>Complimentary Insured Express Shipping on orders over $499 · Code <strong class="text-amber-400 font-mono">LUMEN10</strong> for 10% off</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-zinc-400">
+                <a href="#bundles" class="hover:text-white transition-colors">Studio Bundles</a>
+                <span>|</span>
+                <a href="#finder" class="hover:text-white transition-colors">Camera Finder</a>
+                <span>|</span>
+                <span class="font-mono text-[11px] text-zinc-500">2-YR LUMEN OPTICAL CARE</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-lumen-obsidian/85 border-b border-zinc-200/80 dark:border-zinc-800/80 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="resetAllFilters()" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Bespoke Aperture Logo SVG -->
+                        <svg class="w-6 h-6 text-amber-500 aperture-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
+                            <line x1="9.69" y1="8" x2="21.17" y2="8"/>
+                            <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
+                            <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
+                            <line x1="14.31" y1="16" x2="2.83" y2="16"/>
+                            <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-[0.2em] uppercase block leading-none">LUMEN</span>
+                        <span class="text-[10px] font-mono tracking-widest text-zinc-500 dark:text-zinc-400 uppercase">Optical Systems</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="selectCategoryFromNav('All')" class="nav-cat-btn px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors">All Gear</button>
+                    <button onclick="selectCategoryFromNav('Cameras')" class="nav-cat-btn px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors">Cameras</button>
+                    <button onclick="selectCategoryFromNav('Lenses')" class="nav-cat-btn px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors">Lenses</button>
+                    <button onclick="selectCategoryFromNav('Accessories')" class="nav-cat-btn px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors">Accessories</button>
+                    <button onclick="selectCategoryFromNav('Lighting & Studio')" class="nav-cat-btn px-3.5 py-2 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition-colors">Lighting</button>
+                    <a href="#bundles" class="px-3.5 py-2 rounded-lg text-sm font-medium text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 transition-colors">Kits & Bundles</a>
+                </nav>
+
+                <!-- Search & Action Controls -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-initial justify-end">
+                    <!-- Search Input -->
+                    <div class="relative w-full max-w-[210px] sm:max-w-[260px]">
+                        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="global-search" 
+                            placeholder="Search bodies, f/1.2, 35mm..." 
+                            oninput="handleSearch(this.value)"
+                            class="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all placeholder:text-zinc-400"
+                        >
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Theme Toggle (Editorial Light / Darkroom Mode) -->
+                    <button onclick="toggleTheme()" title="Toggle Light / Darkroom Theme" class="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-zinc-700"></i>
+                    </button>
+
+                    <!-- Wishlist Filter Toggle -->
+                    <button id="wishlist-nav-btn" onclick="toggleWishlistView()" title="Saved Wishlist" class="relative p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="heart" class="w-4 h-4 text-zinc-700 dark:text-zinc-300"></i>
+                        <span id="wishlist-badge" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    </button>
+
+                    <!-- Shopping Cart Drawer Toggle -->
+                    <button onclick="openCartDrawer()" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-zinc-800 dark:hover:bg-white font-medium text-sm transition-all shadow-sm">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="cart-badge" class="px-1.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-amber-500 text-zinc-950">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section class="relative overflow-hidden border-b border-zinc-200 dark:border-zinc-800/80 lens-flare-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Left Editorial Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-mono uppercase tracking-wider">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                        <span>Winter Optical Collection · 2026</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
+                        Sculpt Light with <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600">Uncompromising</span> Glass.
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
+                        Curated full-frame mirrorless systems, medium format digital backs, tactile analog rangefinders, and ultra-fast prime optics engineered for visual storytellers.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                        <a href="#catalog" class="px-6 py-3.5 rounded-xl bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-95 transition-all shadow-lg shadow-zinc-900/10 dark:shadow-amber-500/20 flex items-center gap-2">
+                            <span>Explore Catalog</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#bundles" class="px-6 py-3.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white/60 dark:bg-zinc-900/60 backdrop-blur-sm hover:bg-zinc-100 dark:hover:bg-zinc-800 font-semibold text-sm transition-all">
+                            View Seasonal Kits
+                        </a>
+                    </div>
+
+                    <!-- Telemetry Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-zinc-200/80 dark:border-zinc-800/80 max-w-lg">
+                        <div>
+                            <div class="font-mono text-lg sm:text-xl font-bold">102 MP</div>
+                            <div class="text-xs text-zinc-500 dark:text-zinc-400">Medium Format</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-lg sm:text-xl font-bold">f/0.95</div>
+                            <div class="text-xs text-zinc-500 dark:text-zinc-400">Nocturnal Primes</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-lg sm:text-xl font-bold">48-Hr</div>
+                            <div class="text-xs text-zinc-500 dark:text-zinc-400">Calibrated Dispatch</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Flagship Showcase Card (Bespoke SVG Optical Render) -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-950 p-6 sm:p-8 text-white border border-zinc-800 shadow-2xl overflow-hidden group">
+                        <!-- Subtle Technical Grid Overlay -->
+                        <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                        
+                        <div class="relative flex items-center justify-between text-xs font-mono text-zinc-400 mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-zinc-800/90 text-amber-400 border border-zinc-700/80">FLAGSHIP RELEASE</span>
+                            <span>SKU: LMN-M11-50NOCT</span>
+                        </div>
+
+                        <!-- Bespoke Detailed SVG Camera + Prime Lens Rig -->
+                        <div class="relative my-2 flex items-center justify-center py-4">
+                            <svg class="w-full max-w-[440px] h-auto drop-shadow-[0_22px_35px_rgba(0,0,0,0.75)] group-hover:scale-[1.02] transition-transform duration-500" viewBox="0 0 460 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="bodyMetal" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#3F3F46"/>
+                                        <stop offset="50%" stop-color="#27272A"/>
+                                        <stop offset="100%" stop-color="#18181B"/>
+                                    </linearGradient>
+                                    <linearGradient id="topPlate" x1="0" y1="0" x2="1" y2="0">
+                                        <stop offset="0%" stop-color="#52525B"/>
+                                        <stop offset="50%" stop-color="#3F3F46"/>
+                                        <stop offset="100%" stop-color="#27272A"/>
+                                    </linearGradient>
+                                    <radialGradient id="glassCoating" cx="40%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.7"/>
+                                        <stop offset="45%" stop-color="#1E1B4B" stop-opacity="0.95"/>
+                                        <stop offset="80%" stop-color="#F59E0B" stop-opacity="0.45"/>
+                                        <stop offset="100%" stop-color="#09090B"/>
+                                    </radialGradient>
+                                    <linearGradient id="brassAccent" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FBBF24"/>
+                                        <stop offset="100%" stop-color="#B45309"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Top Dials & Hotshoe -->
+                                <rect x="92" y="34" width="38" height="14" rx="3" fill="#27272A" stroke="#52525B"/>
+                                <rect x="135" y="38" width="26" height="10" rx="2" fill="url(#brassAccent)"/>
+                                <rect x="205" y="28" width="50" height="20" rx="4" fill="#18181B" stroke="#52525B" stroke-width="1.5"/>
+                                <rect x="315" y="32" width="44" height="16" rx="3" fill="#27272A" stroke="#52525B"/>
+                                <!-- Camera Top Plate -->
+                                <path d="M56 64C56 54.0589 64.0589 46 74 46H386C395.941 46 404 54.0589 404 64V84H56V64Z" fill="url(#topPlate)"/>
+                                <!-- Main Leatherette Body -->
+                                <rect x="52" y="84" width="356" height="154" rx="18" fill="url(#bodyMetal)" stroke="#3F3F46" stroke-width="2"/>
+                                <!-- Grip Texture -->
+                                <rect x="64" y="96" width="66" height="130" rx="10" fill="#121215" opacity="0.85"/>
+                                <!-- Red / Amber Dot Emblem -->
+                                <circle cx="148" cy="108" r="9" fill="#E58E26"/>
+                                <text x="148" y="111" text-anchor="middle" fill="#09090B" font-family="monospace" font-size="8" font-weight="bold">L</text>
+                                <!-- Viewfinder Window -->
+                                <rect x="92" y="56" width="34" height="18" rx="4" fill="#09090B" stroke="#71717A"/>
+                                <rect x="96" y="59" width="26" height="12" rx="2" fill="#1D4ED8" opacity="0.45"/>
+                                <!-- Rangefinder Patch -->
+                                <rect x="165" y="58" width="16" height="14" rx="2" fill="#09090B" stroke="#52525B"/>
+                                <!-- Lens Mount Ring -->
+                                <circle cx="242" cy="160" r="88" fill="#18181B" stroke="#71717A" stroke-width="3"/>
+                                <circle cx="242" cy="160" r="80" fill="#09090B" stroke="#3F3F46" stroke-width="2"/>
+                                <!-- Focus & Aperture Knurling -->
+                                <circle cx="242" cy="160" r="73" fill="none" stroke="#52525B" stroke-width="5" stroke-dasharray="3 4"/>
+                                <!-- Distance Scale -->
+                                <text x="242" y="95" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="7" letter-spacing="1.5">0.7  1  1.5  3  ∞</text>
+                                <text x="242" y="232" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="7" letter-spacing="1">50mm 1:0.95 ASPH</text>
+                                <!-- Multi-Coated Optical Glass -->
+                                <circle cx="242" cy="160" r="56" fill="url(#glassCoating)" stroke="#27272A" stroke-width="3"/>
+                                <!-- Aperture Blades Inner Ring -->
+                                <polygon points="242,126 271,143 271,177 242,194 213,177 213,143" fill="#09090B" fill-opacity="0.65" stroke="#38BDF8" stroke-opacity="0.4" stroke-width="1"/>
+                                <!-- Specular Lens Reflections -->
+                                <ellipse cx="222" cy="140" rx="14" ry="7" transform="rotate(-32 222 140)" fill="#FFFFFF" opacity="0.32"/>
+                                <circle cx="264" cy="180" r="5" fill="#F59E0B" opacity="0.55"/>
+                            </svg>
+                        </div>
+
+                        <!-- Flagship Card Footer -->
+                        <div class="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-zinc-800">
+                            <div>
+                                <div class="text-xs font-mono text-zinc-400">61MP FULL-FRAME RANGEFINDER + NOCTILUX</div>
+                                <h2 class="text-xl font-bold text-white mt-0.5">Lumen M11 Monolith + 50mm f/0.95</h2>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="text-right">
+                                    <span class="text-xs text-zinc-400 block">System Price</span>
+                                    <span class="text-xl font-mono font-bold text-amber-400">$6,490</span>
+                                </div>
+                                <button onclick="addToCart(1)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold text-sm transition-colors flex items-center gap-1.5 shrink-0">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>Add Rig</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog & Filter Studio -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+        
+        <!-- Header & Active View Banner -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">Precision Inventory</span>
+                <h2 id="catalog-heading" class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">All Optical & Camera Gear</h2>
+            </div>
+            <div class="flex items-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+                <span id="results-count" class="font-mono">Showing 12 instruments</span>
+                <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-xs font-medium text-amber-600 dark:text-amber-400 hover:underline flex items-center gap-1">
+                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset Filters
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter & Sorting Toolbar -->
+        <div class="bg-white dark:bg-lumen-charcoal border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 mb-8 shadow-sm space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar" id="category-tabs">
+                    <button onclick="setCategory('All')" data-cat="All" class="cat-pill active px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950">
+                        All Gear
+                    </button>
+                    <button onclick="setCategory('Cameras')" data-cat="Cameras" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                        Cameras
+                    </button>
+                    <button onclick="setCategory('Lenses')" data-cat="Lenses" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                        Lenses
+                    </button>
+                    <button onclick="setCategory('Accessories')" data-cat="Accessories" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                        Accessories
+                    </button>
+                    <button onclick="setCategory('Lighting & Studio')" data-cat="Lighting & Studio" class="cat-pill px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800">
+                        Lighting & Studio
+                    </button>
+                </div>
+
+                <!-- Secondary Select Controls: Brand/Mount, Type, Sort -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <!-- Brand / System Filter -->
+                    <select id="brand-filter" onchange="setBrandFilter(this.value)" class="px-3.5 py-2 rounded-xl text-sm bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+                        <option value="All">All Systems / Brands</option>
+                        <option value="Lumen">Lumen Optical</option>
+                        <option value="Sony E">Sony E-Mount</option>
+                        <option value="Leica M">Leica M-Mount</option>
+                        <option value="Hasselblad X">Hasselblad X-System</option>
+                        <option value="Canon RF">Canon RF-Mount</option>
+                        <option value="Nikon Z">Nikon Z-Mount</option>
+                        <option value="Peak & Gitzo">Peak & Gitzo</option>
+                    </select>
+
+                    <!-- Price Sort -->
+                    <select id="sort-select" onchange="setSortOrder(this.value)" class="px-3.5 py-2 rounded-xl text-sm bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Dynamically populated by JavaScript -->
+        </div>
+
+        <!-- Empty State (Shown when search/filters match 0 items) -->
+        <div id="empty-state" class="hidden py-20 text-center bg-white dark:bg-lumen-charcoal rounded-3xl border border-zinc-200 dark:border-zinc-800">
+            <div class="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-4 text-zinc-400">
+                <i data-lucide="aperture" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold">No matching optical instruments found</h3>
+            <p class="text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto mt-1 mb-5">
+                Try adjusting your mount filter, clearing your search query, or exploring our full catalog.
+            </p>
+            <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 text-sm font-semibold">
+                Show All Gear
+            </button>
+        </div>
+    </main>
+
+    <!-- Featured Gear Bundles & Kit Builder Section -->
+    <section id="bundles" class="border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/70 dark:bg-zinc-950/60 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-amber-600 dark:text-amber-400 font-semibold">Curated Field Kits</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Turnkey Creator Bundles</h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Matched bodies, lenses, and support rigs calibrated together with instant bundle savings.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Bundle 1 -->
+                <div class="rounded-2xl bg-white dark:bg-lumen-charcoal border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-sm hover:border-amber-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold">SAVE $340</span>
+                            <span class="text-xs font-mono text-zinc-400">STREET & REPORTAGE</span>
+                        </div>
+                        <h3 class="text-xl font-bold">The Nocturnal Documentary Kit</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                            Built for low-light street journalism and silent shutter capture.
+                        </p>
+                        <ul class="mt-5 space-y-2.5 text-sm border-t border-zinc-100 dark:border-zinc-800 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Lumen M11 Monolith Rangefinder</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> 35mm f/1.4 Summilux-L Aspherical</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Full-Grain Waxed Canvas Sling 6L</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-zinc-400 font-mono">$5,430</span>
+                            <div class="text-2xl font-mono font-bold">$5,090</div>
+                        </div>
+                        <button onclick="addBundleToCart([1, 4, 9], 'Nocturnal Documentary Kit')" class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-amber-500 dark:hover:bg-amber-500 dark:hover:text-zinc-950 text-sm font-semibold transition-colors">
+                            Add Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bundle 2 -->
+                <div class="rounded-2xl bg-white dark:bg-lumen-charcoal border-2 border-amber-500/60 p-6 flex flex-col justify-between shadow-md relative">
+                    <div class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-amber-500 text-zinc-950 text-[11px] font-mono font-bold uppercase">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold">SAVE $480</span>
+                            <span class="text-xs font-mono text-zinc-400">LANDSCAPE & EXPEDITION</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Medium Format Alpine Rig</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                            16-bit color depth and rock-solid carbon stabilization for extreme environments.
+                        </p>
+                        <ul class="mt-5 space-y-2.5 text-sm border-t border-zinc-100 dark:border-zinc-800 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Hasselblad X2D 100C Medium Format</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Carbon Fiber Traveler Tripod</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Magnetic Variable ND2–ND32 Filter</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-zinc-400 font-mono">$9,075</span>
+                            <div class="text-2xl font-mono font-bold">$8,595</div>
+                        </div>
+                        <button onclick="addBundleToCart([3, 8, 10], 'Medium Format Alpine Rig')" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-sm font-semibold transition-colors">
+                            Add Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bundle 3 -->
+                <div class="rounded-2xl bg-white dark:bg-lumen-charcoal border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between shadow-sm hover:border-amber-500/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold">SAVE $220</span>
+                            <span class="text-xs font-mono text-zinc-400">COMMERCIAL STUDIO</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Editorial Portrait Studio Pack</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-2 leading-relaxed">
+                            High-CRI continuous illumination paired with razor-sharp 85mm portrait optics.
+                        </p>
+                        <ul class="mt-5 space-y-2.5 text-sm border-t border-zinc-100 dark:border-zinc-800 pt-4">
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> 85mm f/1.2 G-Master Portrait Prime</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Lumen Solis 300B Bi-Color COB Light</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-amber-500 shrink-0"></i> Parabolic Quick-Fold Octabox 90cm</li>
+                        </ul>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs line-through text-zinc-400 font-mono">$2,970</span>
+                            <div class="text-2xl font-mono font-bold">$2,750</div>
+                        </div>
+                        <button onclick="addBundleToCart([5, 11, 12], 'Editorial Portrait Studio Pack')" class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 hover:bg-amber-500 dark:hover:bg-amber-500 dark:hover:text-zinc-950 text-sm font-semibold transition-colors">
+                            Add Bundle
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Camera Finder Quick Guide -->
+    <section id="finder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="rounded-3xl bg-zinc-900 dark:bg-lumen-charcoal border border-zinc-800 p-6 sm:p-10 text-white relative overflow-hidden">
+            <div class="max-w-2xl mb-8">
+                <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Interactive Optical Advisor</span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-1">Find Your Ideal Camera Architecture</h2>
+                <p class="text-sm text-zinc-400 mt-2">Select your primary discipline below to filter our recommended bodies and glass immediately.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="applyDisciplinePreset('street')" class="text-left p-5 rounded-2xl bg-zinc-800/70 hover:bg-zinc-800 border border-zinc-700/80 hover:border-amber-500/60 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base">Street & Travel</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Compact rangefinders, 35mm primes & discreet slings.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-mono text-amber-400 mt-3">Filter Gear <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+                </button>
+
+                <button onclick="applyDisciplinePreset('portrait')" class="text-left p-5 rounded-2xl bg-zinc-800/70 hover:bg-zinc-800 border border-zinc-700/80 hover:border-amber-500/60 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base">Portrait & Editorial</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Fast f/1.2 telephoto bokeh & high-CRI studio strobes.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-mono text-amber-400 mt-3">Filter Gear <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+                </button>
+
+                <button onclick="applyDisciplinePreset('landscape')" class="text-left p-5 rounded-2xl bg-zinc-800/70 hover:bg-zinc-800 border border-zinc-700/80 hover:border-amber-500/60 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="mountain" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base">Landscape & Architecture</h3>
+                    <p class="text-xs text-zinc-400 mt-1">100MP medium format, wide zooms & carbon tripods.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-mono text-amber-400 mt-3">Filter Gear <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+                </button>
+
+                <button onclick="applyDisciplinePreset('analog')" class="text-left p-5 rounded-2xl bg-zinc-800/70 hover:bg-zinc-800 border border-zinc-700/80 hover:border-amber-500/60 transition-all group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i data-lucide="film" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-base">Analog & Hybrid Cinema</h3>
+                    <p class="text-xs text-zinc-400 mt-1">Mechanical 35mm film SLRs & hybrid 8K cinema bodies.</p>
+                    <span class="inline-flex items-center gap-1 text-xs font-mono text-amber-400 mt-3">Filter Gear <i data-lucide="arrow-right" class="w-3 h-3"></i></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter & Editorial Footer -->
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-lumen-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-zinc-200 dark:border-zinc-800">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-zinc-900 dark:bg-zinc-100 flex items-center justify-center">
+                            <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
+                                <line x1="9.69" y1="8" x2="21.17" y2="8"/>
+                                <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
+                                <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
+                                <line x1="14.31" y1="16" x2="2.83" y2="16"/>
+                                <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg font-bold tracking-[0.2em] uppercase">LUMEN</span>
+                    </div>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-sm leading-relaxed">
+                        Authorized optical house for mirrorless, medium format, analog film, and precision cinema equipment. Every lens is MTF-inspected prior to shipment.
+                    </p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="flex gap-2 max-w-md pt-2">
+                        <input type="email" id="newsletter-email" required placeholder="Enter email for optical dispatches..." class="flex-1 px-4 py-2.5 rounded-xl text-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-90 transition-opacity">
+                            Join
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 text-sm">
+                    <div>
+                        <h4 class="font-bold uppercase tracking-wider text-xs text-zinc-400 mb-4">Departments</h4>
+                        <ul class="space-y-2.5 text-zinc-600 dark:text-zinc-400">
+                            <li><button onclick="selectCategoryFromNav('Cameras')" class="hover:text-amber-500 transition-colors">Mirrorless & Rangefinders</button></li>
+                            <li><button onclick="selectCategoryFromNav('Cameras')" class="hover:text-amber-500 transition-colors">Medium Format & DSLR</button></li>
+                            <li><button onclick="selectCategoryFromNav('Lenses')" class="hover:text-amber-500 transition-colors">Prime & Zoom Optics</button></li>
+                            <li><button onclick="selectCategoryFromNav('Lighting & Studio')" class="hover:text-amber-500 transition-colors">Continuous & Strobe Light</button></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase tracking-wider text-xs text-zinc-400 mb-4">Lumen Services</h4>
+                        <ul class="space-y-2.5 text-zinc-600 dark:text-zinc-400">
+                            <li><a href="#bundles" class="hover:text-amber-500 transition-colors">Studio Kit Builder</a></li>
+                            <li><a href="#finder" class="hover:text-amber-500 transition-colors">Camera Architecture Guide</a></li>
+                            <li><span class="cursor-pointer hover:text-amber-500 transition-colors" onclick="showToast('Sensor Calibration & Cleanings available at all Lumen Galleries.')">Sensor Calibration</span></li>
+                            <li><span class="cursor-pointer hover:text-amber-500 transition-colors" onclick="showToast('Trade-in valuations offer up to 85% credit toward new glass.')">Gear Trade-In Program</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase tracking-wider text-xs text-zinc-400 mb-4">Guarantees</h4>
+                        <ul class="space-y-2.5 text-zinc-600 dark:text-zinc-400 font-mono text-xs">
+                            <li>· 30-Day Field Trial</li>
+                            <li>· 2-Year Optical Warranty</li>
+                            <li>· Insured Global Courier</li>
+                            <li>· Serial-Verified Stock</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>© 2026 LUMEN Optical Systems Inc. All rights reserved.</p>
+                <div class="flex items-center gap-6 font-mono">
+                    <span>TOKYO</span>
+                    <span>·</span>
+                    <span>WETZLAR</span>
+                    <span>·</span>
+                    <span>NEW YORK</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- QUICK VIEW TECHNICAL MODAL -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div onclick="closeQuickView()" class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Card -->
+        <div class="relative w-full max-w-3xl bg-white dark:bg-lumen-charcoal border border-zinc-200 dark:border-zinc-800 rounded-3xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-600 dark:text-zinc-300 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="quick-view-content" class="overflow-y-auto p-6 sm:p-8">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="closeCartDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white dark:bg-lumen-charcoal border-l border-zinc-200 dark:border-zinc-800 shadow-2xl flex flex-col z-10">
+            
+            <!-- Drawer Header -->
+            <div class="p-5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-500"></i>
+                    <h3 class="font-bold text-lg">Equipment Bag</h3>
+                    <span id="drawer-item-count" class="text-xs font-mono px-2 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">0 items</span>
+                </div>
+                <button onclick="closeCartDrawer()" class="p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Free Shipping Progress Bar -->
+            <div class="px-5 py-3 bg-zinc-50 dark:bg-zinc-900/80 border-b border-zinc-200 dark:border-zinc-800">
+                <div class="flex justify-between text-xs mb-1.5">
+                    <span id="shipping-status-text" class="text-zinc-600 dark:text-zinc-300 font-medium">Add $499 for complimentary insured courier</span>
+                    <span id="shipping-percent" class="font-mono text-amber-600 dark:text-amber-400">0%</span>
+                </div>
+                <div class="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-full overflow-hidden">
+                    <div id="shipping-progress-bar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Footer & Checkout Calculation -->
+            <div id="cart-footer" class="p-5 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 space-y-4">
+                <!-- Promo Code Input -->
+                <div>
+                    <div class="flex gap-2">
+                        <input type="text" id="promo-input" placeholder="Promo code (try LUMEN10)" class="flex-1 px-3.5 py-2 rounded-xl text-sm font-mono uppercase bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 focus:outline-none focus:border-amber-500">
+                        <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-xs font-semibold uppercase tracking-wider transition-colors">
+                            Apply
+                        </button>
+                    </div>
+                    <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+                </div>
+
+                <!-- Totals Breakdown -->
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-zinc-500 dark:text-zinc-400">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-mono">$0.00</span>
+                    </div>
+                    <div id="discount-row" class="hidden flex justify-between text-emerald-600 dark:text-emerald-400">
+                        <span>Discount (<span id="discount-code-label">LUMEN10</span>)</span>
+                        <span id="cart-discount" class="font-mono">-$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-zinc-500 dark:text-zinc-400">
+                        <span>Estimated Tax (8%)</span>
+                        <span id="cart-tax" class="font-mono">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-zinc-500 dark:text-zinc-400">
+                        <span>Insured Shipping</span>
+                        <span id="cart-shipping" class="font-mono">FREE</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold pt-2 border-t border-zinc-200 dark:border-zinc-800">
+                        <span>Total</span>
+                        <span id="cart-total" class="font-mono text-lg text-amber-600 dark:text-amber-400">$0.00</span>
+                    </div>
+                </div>
+
+                <!-- Checkout Button -->
+                <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-xl bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-95 transition-all flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>Proceed to Insured Checkout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIMULATED CHECKOUT & ORDER CONFIRMATION MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-lg bg-white dark:bg-lumen-charcoal border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl z-10">
+            <div id="checkout-form-view">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-xs font-mono text-amber-500 uppercase">Encrypted Dispatch</span>
+                        <h3 class="text-xl font-bold">Complete Your Lumen Order</h3>
+                    </div>
+                    <button onclick="closeCheckoutModal()" class="p-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-zinc-500 mb-1">Full Name</label>
+                        <input type="text" required value="Elena Rostova" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-500 mb-1">Email for Tracking</label>
+                            <input type="email" required value="elena@studio-rostova.com" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-zinc-500 mb-1">Shipping Destination</label>
+                            <input type="text" required value="New York, NY 10013" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-amber-500">
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="credit-card" class="w-5 h-5 text-amber-500"></i>
+                            <div>
+                                <div class="text-sm font-medium">Lumen Studio Account · •••• 4829</div>
+                                <div class="text-xs text-zinc-500">Signature-required optical courier included</div>
+                            </div>
+                        </div>
+                        <span id="checkout-modal-total" class="font-mono font-bold text-base">$0.00</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition-colors mt-2">
+                        Authorize & Place Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Confirmation View -->
+            <div id="checkout-success-view" class="hidden text-center py-4 space-y-4">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle" class="w-9 h-9"></i>
+                </div>
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-emerald-500">Order Confirmed</span>
+                    <h3 class="text-2xl font-bold mt-1">Optical Rig Queued for Calibration</h3>
+                    <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-2">
+                        Reference <span id="order-ref-number" class="font-mono font-bold text-zinc-900 dark:text-white">#LMN-88421</span> has been dispatched to our optical bench. Serial certificates will arrive via email shortly.
+                    </p>
+                </div>
+                <div class="pt-3">
+                    <button onclick="closeCheckoutModal()" class="px-6 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-semibold text-sm">
+                        Return to Lumen Gallery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Non-Blocking Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-3 rounded-2xl shadow-xl border border-zinc-700 dark:border-zinc-300 flex items-center gap-3 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="toast-message">Added to your equipment bag</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // ==========================================
+        // 1. PRODUCT CATALOG DATA WITH BESPOKE SVGS
+        // ==========================================
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Lumen M11 Monolith + 50mm f/0.95",
+                category: "Cameras",
+                subType: "Rangefinder",
+                brand: "Leica M",
+                price: 6490,
+                rating: 4.9,
+                reviews: 128,
+                badge: "Flagship",
+                tags: ["street", "analog"],
+                quickSpecs: ["61MP Full-Frame", "f/0.95 Noctilux", "Brass Top Plate"],
+                description: "A tactile digital rangefinder milled from solid brass with a 61MP triple-resolution sensor, paired with our flagship 50mm f/0.95 manual prime for razor-thin depth of field.",
+                fullSpecs: {
+                    "Sensor Architecture": "61MP Full-Frame BSI CMOS (60/36/18 MP DNG)",
+                    "Included Optic": "Lumen 50mm f/0.95 ASPH (11-Blade Aperture)",
+                    "Shutter Speed": "60 min to 1/16,000s Electronic / 1/4000s Mech",
+                    "ISO Sensitivity": "ISO 64 – 50,000 Native",
+                    "Body Construction": "Magnesium Alloy & Solid Brass, IP52 Sealed",
+                    "Weight": "640g (Body with Battery)"
+                },
+                svgType: "rangefinder"
+            },
+            {
+                id: 2,
+                name: "Sony Alpha A1 II Cinema Hybrid",
+                category: "Cameras",
+                subType: "Mirrorless",
+                brand: "Sony E",
+                price: 5499,
+                rating: 4.9,
+                reviews: 214,
+                badge: "Best Seller",
+                tags: ["portrait", "analog"],
+                quickSpecs: ["50.1MP Stacked", "30 fps RAW", "8K 30p 10-Bit"],
+                description: "Engineered for speed and resolution without compromise. Features a stacked Exmor RS sensor, AI real-time subject recognition, and blackout-free 30fps continuous shooting.",
+                fullSpecs: {
+                    "Sensor Architecture": "50.1MP Full-Frame Stacked Exmor RS CMOS",
+                    "Continuous Burst": "Up to 30 fps with Full AF/AE Tracking",
+                    "Video Recording": "8K 30p / 4K 120p 10-bit 4:2:2 Internal",
+                    "Viewfinder": "9.44M-dot OLED Quad-XGA, 240Hz Refresh",
+                    "Stabilization": "8.5-Stop 5-Axis Optical In-Body IS",
+                    "Media Slots": "Dual CFexpress Type A / SD UHS-II"
+                },
+                svgType: "mirrorless"
+            },
+            {
+                id: 3,
+                name: "Hasselblad X2D 100C Field Body",
+                category: "Cameras",
+                subType: "Medium Format",
+                brand: "Hasselblad X",
+                price: 8199,
+                rating: 5.0,
+                reviews: 89,
+                badge: "100MP Medium Format",
+                tags: ["landscape", "portrait"],
+                quickSpecs: ["100MP 43.8×32.9mm", "16-Bit Color", "1TB Built-in SSD"],
+                description: "Unrivaled dynamic range with 15 stops of latitude and Hasselblad Natural Colour Solution. Features integrated 1TB high-speed SSD storage and 5-axis IBIS.",
+                fullSpecs: {
+                    "Sensor Size": "100MP Back-Side Illuminated Medium Format (43.8 × 32.9 mm)",
+                    "Color Depth": "16-Bit RAW (Approx. 281 Trillion Colors)",
+                    "Dynamic Range": "15+ Stops",
+                    "Internal Storage": "1TB Integrated NVMe SSD + CFexpress Type B",
+                    "Stabilization": "5-Axis 7-Stop In-Body Image Stabilization",
+                    "Display": "3.6-inch 2.36M-dot Tilting Touch Display"
+                },
+                svgType: "mediumformat"
+            },
+            {
+                id: 4,
+                name: "Lumen 35mm f/1.4 Summilux-L ASPH",
+                category: "Lenses",
+                subType: "Wide Prime",
+                brand: "Lumen",
+                price: 2190,
+                rating: 4.9,
+                reviews: 164,
+                badge: "Editorial Choice",
+                tags: ["street", "analog"],
+                quickSpecs: ["35mm Focal", "f/1.4 – f/16", "49mm Filter"],
+                description: "The quintessential reportage focal length. Combines classic micro-contrast and glowing highlights wide open with edge-to-edge sharpness stopped down.",
+                fullSpecs: {
+                    "Focal Length": "35mm (Full-Frame Coverage)",
+                    "Aperture Range": "f/1.4 to f/16 (Clicked / De-clickable)",
+                    "Optical Design": "9 Elements in 5 Groups (2 Aspherical)",
+                    "Minimum Focus": "0.40m (1.31 ft)",
+                    "Filter Thread": "49mm Brass Front Ring",
+                    "Weight": "338g"
+                },
+                svgType: "primelens"
+            },
+            {
+                id: 5,
+                name: "Sony FE 85mm f/1.2 GM Portrait Prime",
+                category: "Lenses",
+                subType: "Telephoto Prime",
+                brand: "Sony E",
+                price: 2099,
+                rating: 4.8,
+                reviews: 192,
+                badge: "Bokeh Master",
+                tags: ["portrait"],
+                quickSpecs: ["85mm Focal", "f/1.2 Aperture", "11-Blade Iris"],
+                description: "Purpose-built for studio portraiture and fashion. Extreme f/1.2 light-gathering power melts backgrounds into creamy, onion-ring-free bokeh.",
+                fullSpecs: {
+                    "Focal Length": "85mm E-Mount Full Frame",
+                    "Maximum Aperture": "f/1.2",
+                    "Autofocus Motors": "Quad XD Linear Motors (Silent & Instant)",
+                    "Diaphragm": "11 Rounded Aperture Blades",
+                    "Filter Diameter": "82mm",
+                    "Weather Sealing": "Dust & Moisture Resistant Fluorine Coating"
+                },
+                svgType: "telelens"
+            },
+            {
+                id: 6,
+                name: "Canon RF 24-70mm f/2.8L IS USM",
+                category: "Lenses",
+                subType: "Standard Zoom",
+                brand: "Canon RF",
+                price: 2299,
+                rating: 4.8,
+                reviews: 310,
+                badge: "Workhorse",
+                tags: ["landscape", "portrait"],
+                quickSpecs: ["24-70mm Zoom", "Constant f/2.8", "5-Stop IS"],
+                description: "The indispensable L-series professional zoom covering wide landscapes to flattering short-telephoto framing with Nano USM autofocus.",
+                fullSpecs: {
+                    "Focal Range": "24–70mm Constant f/2.8",
+                    "Optical Stabilization": "Up to 5 Stops Shake Correction",
+                    "Optical Formula": "21 Elements in 15 Groups (3 Aspherical, 3 UD)",
+                    "Control Ring": "Customizable Direct Exposure Control Ring",
+                    "Filter Size": "82mm",
+                    "Weight": "900g"
+                },
+                svgType: "zoomlens"
+            },
+            {
+                id: 7,
+                name: "Nikon FM3A Titanium 35mm Film SLR",
+                category: "Cameras",
+                subType: "35mm Film SLR",
+                brand: "Nikon Z",
+                price: 1650,
+                rating: 4.9,
+                reviews: 74,
+                badge: "Collector Grade",
+                tags: ["analog", "street"],
+                quickSpecs: ["35mm Analog Film", "Hybrid Shutter", "Titanium Shell"],
+                description: "Fully CLA'd collector-grade mechanical/electronic hybrid 35mm film SLR. Operates with or without batteries across every shutter speed from 1s to 1/4000s.",
+                fullSpecs: {
+                    "Film Format": "35mm (135 Cartridge) Standard 24×36mm",
+                    "Shutter Mechanism": "Hybrid Mechanical + Aperture-Priority Auto",
+                    "Metering": "60/40 Center-Weighted TTL Match-Needle",
+                    "Lens Mount": "Nikon F-Mount (AI / AI-S Compatible)",
+                    "Flash Sync": "1/250s X-Sync + TTL Flash Control",
+                    "Condition": "Mint / Factory Calibrated Shutter Curtain"
+                },
+                svgType: "filmcamera"
+            },
+            {
+                id: 8,
+                name: "Gitzo Traveler Carbon Tripod + Ball Head",
+                category: "Accessories",
+                subType: "Support",
+                brand: "Peak & Gitzo",
+                price: 680,
+                rating: 4.8,
+                reviews: 145,
+                badge: "Ultra-Light",
+                tags: ["landscape"],
+                quickSpecs: ["Carbon eXact", "12kg Payload", "Folds to 42cm"],
+                description: "180-degree reverse-folding carbon fiber legs deliver studio-grade torsional rigidity in a backpack-ready 1.25kg footprint.",
+                fullSpecs: {
+                    "Leg Material": "Carbon eXact 4-Section Tubes",
+                    "Max Payload": "12 kg (26.5 lbs)",
+                    "Folded Length": "42.5 cm (16.7 in)",
+                    "Max Height": "165 cm (65 in) with Column Extended",
+                    "Head Type": "Arca-Swiss Compatible Center Ball Head",
+                    "Total Weight": "1.25 kg"
+                },
+                svgType: "tripod"
+            },
+            {
+                id: 9,
+                name: "Lumen Heritage Waxed Canvas Sling 6L",
+                category: "Accessories",
+                subType: "Carry",
+                brand: "Peak & Gitzo",
+                price: 210,
+                rating: 4.7,
+                reviews: 203,
+                badge: null,
+                tags: ["street", "analog"],
+                quickSpecs: ["6L Capacity", "Weatherproof Wax", "Fidlock Mag-Latch"],
+                description: "Fits a mirrorless or rangefinder body plus two prime lenses. Crafted from Scottish Halley Stevensons waxed canvas with origami flex dividers.",
+                fullSpecs: {
+                    "Volume": "6 Liters (Fits 1 Body + 2 Lenses + 11\" Tablet)",
+                    "Outer Shell": "18oz Weatherproof Waxed Cotton Canvas",
+                    "Hardware": "Anodized Aluminum & Magnetic Fidlock Clasp",
+                    "Dividers": "2x Origami High-Density EVA Fold Dividers",
+                    "Zippers": "YKK AquaGuard Weather-Sealed",
+                    "Weight": "580g"
+                },
+                svgType: "bag"
+            },
+            {
+                id: 10,
+                name: "Lumen Magnetic Variable ND2–ND32 (82mm)",
+                category: "Accessories",
+                subType: "Optical Filters",
+                brand: "Lumen",
+                price: 196,
+                rating: 4.9,
+                reviews: 118,
+                badge: "Zero X-Pattern",
+                tags: ["landscape"],
+                quickSpecs: ["1 to 5 Stops", "Schott B270 Glass", "Magnetic Snap"],
+                description: "Precision German Schott B270 optical glass with 24-layer nano-coating and hard stops to eliminate polarization cross-banding.",
+                fullSpecs: {
+                    "Density Range": "ND2 to ND32 (1 to 5 Stops Light Reduction)",
+                    "Glass Substrate": "German Schott B270 Optical Crown Glass",
+                    "Coatings": "24-Layer Anti-Reflective & Hydrophobic Nano",
+                    "Mount Mechanism": "Magnetic Base Ring + Threaded Adapter",
+                    "Frame": "Ultra-Slim 4.8mm Knurled Brass Frame",
+                    "Color Cast": "Neutral ΔE < 0.4 Color Accuracy"
+                },
+                svgType: "filter"
+            },
+            {
+                id: 11,
+                name: "Lumen Solis 300B Bi-Color COB Light",
+                category: "Lighting & Studio",
+                subType: "Continuous LED",
+                brand: "Lumen",
+                price: 580,
+                rating: 4.9,
+                reviews: 97,
+                badge: "CRI 98+",
+                tags: ["portrait"],
+                quickSpecs: ["320W Output", "2700K–6500K", "Bowens Mount"],
+                description: "Silent-fan studio LED monolight delivering 94,000 lux at 1m with ultra-high TLCI 99 color fidelity and wireless DMX/App control.",
+                fullSpecs: {
+                    "Power Output": "320W Max Draw (94,000 Lux @ 1m w/ Hyper Reflector)",
+                    "Color Temperature": "2700K to 6500K Continuous Bi-Color",
+                    "Color Accuracy": "CRI 98+ / TLCI 99 / SSI (D56) 86",
+                    "Accessory Mount": "Standard Bowens S-Type",
+                    "Cooling": "Whisper-Quiet Active Heatsink (< 24dBA)",
+                    "Power Options": "AC Mains or Dual V-Mount Battery Plate"
+                },
+                svgType: "light"
+            },
+            {
+                id: 12,
+                name: "Parabolic Quick-Fold Octabox 90cm",
+                category: "Lighting & Studio",
+                subType: "Light Modifier",
+                brand: "Lumen",
+                price: 291,
+                rating: 4.7,
+                reviews: 82,
+                badge: null,
+                tags: ["portrait"],
+                quickSpecs: ["90cm Hexadecagon", "Dual Diffusion", "45° Honeycomb Grid"],
+                description: "16-rib deep parabolic softbox engineered for wrap-around editorial key lighting with round catchlights and a snap-lock speedring.",
+                fullSpecs: {
+                    "Diameter": "90cm (35.4 inches) 16-Sided Parabolic",
+                    "Interior Lining": "High-Reflectance Silver Textured Fabric",
+                    "Included Diffusers": "Inner Baffle + Front 1.5-Stop Diffuser",
+                    "Grid Control": "45-Degree Fabric Eggcrate Grid Included",
+                    "Setup Time": "Under 15 Seconds via Quick-Release Speedring",
+                    "Mount": "Bowens S-Mount"
+                },
+                svgType: "softbox"
+            }
+        ];
+
+        // ==========================================
+        // 2. APPLICATION STATE
+        // ==========================================
+        let state = {
+            category: 'All',
+            brand: 'All',
+            sortBy: 'featured',
+            searchQuery: '',
+            wishlistOnly: false,
+            wishlist: [1, 4], // Pre-seeded with 2 favorites for instant engagement
+            cart: [
+                { id: 4, qty: 1 } // Pre-seeded with 1 item so user can test drawer immediately
+            ],
+            promoCode: null,
+            discountRate: 0
+        };
+
+        // ==========================================
+        // 3. BESPOKE SVG ILLUSTRATION GENERATOR
+        // ==========================================
+        function getProductIllustration(type) {
+            const svgs = {
+                rangefinder: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="44" y="18" width="18" height="8" rx="2" fill="#D97706"/>
+                        <rect x="86" y="14" width="28" height="12" rx="2" fill="#27272A" stroke="#52525B"/>
+                        <rect x="24" y="26" width="152" height="86" rx="10" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+                        <rect x="24" y="26" width="152" height="22" rx="8" fill="#3F3F46"/>
+                        <rect x="38" y="31" width="18" height="10" rx="2" fill="#09090B" stroke="#71717A"/>
+                        <circle cx="68" cy="58" r="5" fill="#E58E26"/>
+                        <circle cx="105" cy="72" r="36" fill="#18181B" stroke="#71717A" stroke-width="2"/>
+                        <circle cx="105" cy="72" r="24" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.5"/>
+                        <ellipse cx="97" cy="64" rx="7" ry="3.5" transform="rotate(-30 97 64)" fill="#FFFFFF" opacity="0.35"/>
+                    </svg>`,
+                mirrorless: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <path d="M78 16H122L128 32H72L78 16Z" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+                        <rect x="26" y="30" width="148" height="82" rx="12" fill="#18181B" stroke="#3F3F46" stroke-width="1.5"/>
+                        <rect x="28" y="36" width="32" height="72" rx="8" fill="#09090B"/>
+                        <circle cx="106" cy="72" r="38" fill="#27272A" stroke="#D97706" stroke-width="2"/>
+                        <circle cx="106" cy="72" r="27" fill="#09090B" stroke="#52525B"/>
+                        <circle cx="106" cy="72" r="18" fill="#1E1B4B"/>
+                        <ellipse cx="98" cy="63" rx="6" ry="3" transform="rotate(-30 98 63)" fill="#38BDF8" opacity="0.5"/>
+                    </svg>`,
+                mediumformat: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="34" y="20" width="132" height="92" rx="10" fill="#27272A" stroke="#71717A" stroke-width="1.5"/>
+                        <rect x="34" y="34" width="28" height="72" rx="6" fill="#18181B"/>
+                        <text x="100" y="31" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="7" letter-spacing="2">HASSELBLAD</text>
+                        <circle cx="104" cy="72" r="37" fill="#18181B" stroke="#A1A1AA" stroke-width="2"/>
+                        <circle cx="104" cy="72" r="26" fill="#09090B"/>
+                        <circle cx="104" cy="72" r="19" fill="#0F172A" stroke="#F59E0B" stroke-opacity="0.45"/>
+                        <ellipse cx="96" cy="63" rx="6" ry="3" transform="rotate(-30 96 63)" fill="#FFFFFF" opacity="0.3"/>
+                    </svg>`,
+                primelens: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="52" y="26" width="96" height="78" rx="8" fill="#18181B" stroke="#52525B" stroke-width="1.5"/>
+                        <rect x="52" y="42" width="96" height="14" fill="#27272A" stroke="#71717A" stroke-dasharray="3 3"/>
+                        <rect x="52" y="72" width="96" height="12" fill="#27272A" stroke="#71717A" stroke-dasharray="2 3"/>
+                        <rect x="46" y="22" width="108" height="8" rx="3" fill="#3F3F46"/>
+                        <rect x="58" y="104" width="84" height="8" rx="2" fill="#A1A1AA"/>
+                        <text x="100" y="66" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="7" font-weight="bold">35mm 1:1.4 ASPH</text>
+                    </svg>`,
+                telelens: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="48" y="16" width="104" height="96" rx="10" fill="#18181B" stroke="#52525B" stroke-width="1.5"/>
+                        <rect x="44" y="14" width="112" height="12" rx="4" fill="#27272A"/>
+                        <rect x="48" y="42" width="104" height="22" fill="#27272A" stroke="#71717A" stroke-dasharray="2 3"/>
+                        <circle cx="140" cy="78" r="5" fill="#E58E26"/>
+                        <text x="95" y="81" text-anchor="middle" fill="#E4E4E7" font-family="monospace" font-size="8" font-weight="bold">FE 85mm f/1.2 GM</text>
+                        <rect x="58" y="112" width="84" height="6" rx="2" fill="#71717A"/>
+                    </svg>`,
+                zoomlens: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="54" y="14" width="92" height="100" rx="8" fill="#18181B" stroke="#52525B" stroke-width="1.5"/>
+                        <rect x="54" y="22" width="92" height="4" fill="#EF4444"/>
+                        <rect x="54" y="36" width="92" height="18" fill="#27272A" stroke="#71717A" stroke-dasharray="2 3"/>
+                        <rect x="54" y="70" width="92" height="18" fill="#27272A" stroke="#71717A" stroke-dasharray="2 3"/>
+                        <text x="100" y="64" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="7">RF 24-70mm 1:2.8L</text>
+                    </svg>`,
+                filmcamera: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <path d="M82 16H118L124 32H76L82 16Z" fill="#D4D4D8" stroke="#71717A"/>
+                        <rect x="26" y="32" width="148" height="78" rx="6" fill="#18181B" stroke="#71717A" stroke-width="1.5"/>
+                        <rect x="26" y="32" width="148" height="18" rx="4" fill="#D4D4D8"/>
+                        <circle cx="100" cy="72" r="32" fill="#27272A" stroke="#D4D4D8" stroke-width="2.5"/>
+                        <circle cx="100" cy="72" r="20" fill="#09090B"/>
+                        <ellipse cx="93" cy="65" rx="5" ry="2.5" transform="rotate(-30 93 65)" fill="#F59E0B" opacity="0.5"/>
+                    </svg>`,
+                tripod: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="88" y="14" width="24" height="16" rx="4" fill="#3F3F46" stroke="#71717A"/>
+                        <circle cx="100" cy="36" r="8" fill="#D97706"/>
+                        <line x1="94" y1="42" x2="54" y2="116" stroke="#27272A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="100" y1="42" x2="100" y2="118" stroke="#3F3F46" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="106" y1="42" x2="146" y2="116" stroke="#27272A" stroke-width="6" stroke-linecap="round"/>
+                    </svg>`,
+                bag: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <path d="M62 34C62 20 138 20 138 34" stroke="#78350F" stroke-width="4" fill="none"/>
+                        <rect x="42" y="34" width="116" height="76" rx="16" fill="#44403C" stroke="#78716C" stroke-width="1.5"/>
+                        <path d="M42 46C42 38 48 34 56 34H144C152 34 158 38 158 46V68C158 74 152 78 144 78H56C48 78 42 74 42 68V46Z" fill="#57534E"/>
+                        <rect x="93" y="68" width="14" height="18" rx="3" fill="#D97706"/>
+                    </svg>`,
+                filter: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <circle cx="100" cy="65" r="46" fill="#18181B" stroke="#D97706" stroke-width="3"/>
+                        <circle cx="100" cy="65" r="39" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.4"/>
+                        <path d="M72 45L128 85" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="14" stroke-linecap="round"/>
+                        <text x="100" y="103" text-anchor="middle" fill="#A1A1AA" font-family="monospace" font-size="6">ND2-32 82mm</text>
+                    </svg>`,
+                light: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <rect x="56" y="34" width="84" height="54" rx="10" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+                        <rect x="140" y="42" width="14" height="38" rx="4" fill="#F59E0B"/>
+                        <ellipse cx="154" cy="61" rx="4" ry="18" fill="#FEF3C7"/>
+                        <path d="M98 88V114M82 114H114" stroke="#52525B" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="84" cy="61" r="10" fill="#18181B" stroke="#D97706"/>
+                    </svg>`,
+                softbox: `
+                    <svg class="w-40 h-28 drop-shadow-md group-hover:scale-105 transition-transform duration-300" viewBox="0 0 200 130" fill="none">
+                        <polygon points="56,50 116,20 116,110 56,80" fill="#27272A" stroke="#52525B" stroke-width="1.5"/>
+                        <ellipse cx="116" cy="65" rx="14" ry="45" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                        <rect x="44" y="54" width="14" height="22" rx="3" fill="#D97706"/>
+                    </svg>`
+            };
+            return svgs[type] || svgs.primelens;
+        }
+
+        // ==========================================
+        // 4. CATALOG RENDERING & FILTERING
+        // ==========================================
+        function getFilteredProducts() {
+            return PRODUCTS.filter(product => {
+                // Wishlist filter
+                if (state.wishlistOnly && !state.wishlist.includes(product.id)) {
+                    return false;
+                }
+                // Category filter
+                if (state.category !== 'All' && product.category !== state.category) {
+                    return false;
+                }
+                // Brand / System filter
+                if (state.brand !== 'All' && product.brand !== state.brand) {
+                    return false;
+                }
+                // Search query
+                if (state.searchQuery.trim() !== '') {
+                    const q = state.searchQuery.toLowerCase();
+                    const searchable = `${product.name} ${product.category} ${product.subType} ${product.brand} ${product.quickSpecs.join(' ')} ${product.description}`.toLowerCase();
+                    if (!searchable.includes(q)) return false;
+                }
+                return true;
+            }).sort((a, b) => {
+                if (state.sortBy === 'price-asc') return a.price - b.price;
+                if (state.sortBy === 'price-desc') return b.price - a.price;
+                if (state.sortBy === 'rating') return b.rating - a.rating;
+                return a.id - b.id; // default featured
+            });
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+            const resetBtn = document.getElementById('reset-filters-btn');
+            const heading = document.getElementById('catalog-heading');
+
+            const filtered = getFilteredProducts();
+
+            // Update heading & count
+            if (state.wishlistOnly) {
+                heading.textContent = "Saved Wishlist Instruments";
+            } else if (state.category !== 'All') {
+                heading.textContent = `${state.category}`;
+            } else {
+                heading.textContent = "All Optical & Camera Gear";
+            }
+
+            resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'instrument' : 'instruments'}`;
+
+            const hasActiveFilters = state.category !== 'All' || state.brand !== 'All' || state.searchQuery !== '' || state.wishlistOnly;
+            resetBtn.classList.toggle('hidden', !hasActiveFilters);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const isSaved = state.wishlist.includes(product.id);
+                return `
+                    <article class="group bg-white dark:bg-lumen-charcoal rounded-2xl border border-zinc-200/90 dark:border-zinc-800/90 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300">
+                        <div>
+                            <!-- Visual Gallery Stage -->
+                            <div class="relative h-52 bg-gradient-to-b from-zinc-100 to-zinc-200/60 dark:from-zinc-900 dark:to-zinc-950 p-5 flex items-center justify-center overflow-hidden border-b border-zinc-200/60 dark:border-zinc-800/60">
+                                <!-- Top Badges -->
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                                    ${product.badge 
+                                        ? `<span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 dark:bg-zinc-800 text-amber-400 text-[10px] font-mono font-semibold uppercase tracking-wider border border-zinc-700/60">${product.badge}</span>`
+                                        : `<span class="px-2 py-0.5 rounded-md bg-zinc-200/80 dark:bg-zinc-800/80 text-zinc-600 dark:text-zinc-400 text-[10px] font-mono uppercase">${product.subType}</span>`
+                                    }
+                                    
+                                    <button onclick="toggleWishlist(${product.id})" title="${isSaved ? 'Remove from Wishlist' : 'Save to Wishlist'}" class="p-2 rounded-xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border border-zinc-200/80 dark:border-zinc-700/80 hover:scale-110 transition-transform">
+                                        <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-rose-500 text-rose-500' : 'text-zinc-500 dark:text-zinc-400'}"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Bespoke SVG Optical Render -->
+                                <div onclick="openQuickView(${product.id})" class="cursor-pointer flex items-center justify-center w-full h-full">
+                                    ${getProductIllustration(product.svgType)}
+                                </div>
+
+                                <!-- Hover Quick View Trigger -->
+                                <button onclick="openQuickView(${product.id})" class="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 px-3.5 py-1.5 rounded-xl bg-zinc-900/95 dark:bg-zinc-100/95 text-white dark:text-zinc-950 text-xs font-semibold shadow-lg flex items-center gap-1.5 whitespace-nowrap">
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                    <span>Quick Specs</span>
+                                </button>
+                            </div>
+
+                            <!-- Product Info -->
+                            <div class="p-5">
+                                <div class="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1.5">
+                                    <span>${product.brand}</span>
+                                    <span class="flex items-center gap-1 text-amber-500 font-semibold">
+                                        <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500"></i>
+                                        ${product.rating} <span class="text-zinc-400 font-normal">(${product.reviews})</span>
+                                    </span>
+                                </div>
+
+                                <h3 onclick="openQuickView(${product.id})" class="font-bold text-base leading-snug cursor-pointer hover:text-amber-600 dark:hover:text-amber-400 transition-colors line-clamp-1">
+                                    ${product.name}
+                                </h3>
+
+                                <!-- Telemetry Spec Pills -->
+                                <div class="flex flex-wrap gap-1.5 mt-3">
+                                    ${product.quickSpecs.map(spec => `
+                                        <span class="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-300 text-[11px] font-mono">
+                                            ${spec}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Price & Add to Cart Footer -->
+                        <div class="px-5 pb-5 pt-3 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2">
+                            <div>
+                                <span class="text-[11px] text-zinc-400 block">USD</span>
+                                <span class="text-lg font-mono font-bold">$${product.price.toLocaleString()}</span>
+                            </div>
+                            <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-amber-500 dark:hover:bg-amber-500 hover:text-zinc-950 font-semibold text-xs transition-colors flex items-center gap-1.5">
+                                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i>
+                                <span>Add to Bag</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. FILTER HANDLERS & DISCIPLINE PRESETS
+        // ==========================================
+        function setCategory(cat) {
+            state.category = cat;
+            state.wishlistOnly = false;
+            updateCategoryPills();
+            updateWishlistNavStyle();
+            renderCatalog();
+        }
+
+        function selectCategoryFromNav(cat) {
+            setCategory(cat);
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateCategoryPills() {
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const isMatch = btn.dataset.cat === state.category && !state.wishlistOnly;
+                if (isMatch) {
+                    btn.className = "cat-pill active px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-900 text-white dark:bg-amber-500 dark:text-zinc-950";
+                } else {
+                    btn.className = "cat-pill px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800";
+                }
+            });
+        }
+
+        function setBrandFilter(brand) {
+            state.brand = brand;
+            renderCatalog();
+        }
+
+        function setSortOrder(sort) {
+            state.sortBy = sort;
+            renderCatalog();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            const clearBtn = document.getElementById('clear-search-btn');
+            clearBtn.classList.toggle('hidden', val.trim() === '');
+            renderCatalog();
+        }
+
+        function clearSearch() {
+            document.getElementById('global-search').value = '';
+            handleSearch('');
+        }
+
+        function resetAllFilters() {
+            state.category = 'All';
+            state.brand = 'All';
+            state.sortBy = 'featured';
+            state.searchQuery = '';
+            state.wishlistOnly = false;
+
+            document.getElementById('brand-filter').value = 'All';
+            document.getElementById('sort-select').value = 'featured';
+            document.getElementById('global-search').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+
+            updateCategoryPills();
+            updateWishlistNavStyle();
+            renderCatalog();
+        }
+
+        function applyDisciplinePreset(discipline) {
+            resetAllFilters();
+            const map = {
+                street: { query: '35mm', label: 'Street & Reportage' },
+                portrait: { query: 'Portrait', label: 'Portrait & Studio' },
+                landscape: { query: 'Medium Format', label: 'Landscape & Medium Format' },
+                analog: { query: 'Film', label: 'Analog & Hybrid' }
+            };
+            const selected = map[discipline];
+            if (selected) {
+                // Filter by tag match via search or custom filter
+                const matching = PRODUCTS.filter(p => p.tags.includes(discipline));
+                if (matching.length > 0) {
+                    // Use search query or temporary tag filter
+                    state.searchQuery = discipline === 'street' ? 'Rangefinder' :
+                                        discipline === 'portrait' ? '85mm' :
+                                        discipline === 'landscape' ? '100MP' : 'Film';
+                    // Better: filter directly by discipline tag for richer results
+                    renderCustomDiscipline(discipline, selected.label);
+                    document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        function renderCustomDiscipline(tag, label) {
+            const grid = document.getElementById('product-grid');
+            const heading = document.getElementById('catalog-heading');
+            const resultsCount = document.getElementById('results-count');
+            const resetBtn = document.getElementById('reset-filters-btn');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = PRODUCTS.filter(p => p.tags.includes(tag));
+            heading.textContent = `Recommended for ${label}`;
+            resultsCount.textContent = `Showing ${filtered.length} curated instruments`;
+            resetBtn.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            // Temporarily render those cards
+            grid.innerHTML = filtered.map(product => {
+                const isSaved = state.wishlist.includes(product.id);
+                return `
+                    <article class="group bg-white dark:bg-lumen-charcoal rounded-2xl border border-amber-500/40 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300">
+                        <div>
+                            <div class="relative h-52 bg-gradient-to-b from-zinc-100 to-zinc-200/60 dark:from-zinc-900 dark:to-zinc-950 p-5 flex items-center justify-center overflow-hidden border-b border-zinc-200/60 dark:border-zinc-800/60">
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between z-10">
+                                    <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-zinc-950 text-[10px] font-mono font-bold uppercase tracking-wider">Advisor Pick</span>
+                                    <button onclick="toggleWishlist(${product.id})" class="p-2 rounded-xl bg-white/80 dark:bg-zinc-900/80 backdrop-blur-sm border border-zinc-200/80 dark:border-zinc-700/80">
+                                        <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-rose-500 text-rose-500' : 'text-zinc-500 dark:text-zinc-400'}"></i>
+                                    </button>
+                                </div>
+                                <div onclick="openQuickView(${product.id})" class="cursor-pointer flex items-center justify-center w-full h-full">
+                                    ${getProductIllustration(product.svgType)}
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1.5">
+                                    <span>${product.brand}</span>
+                                    <span class="flex items-center gap-1 text-amber-500 font-semibold"><i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500"></i> ${product.rating}</span>
+                                </div>
+                                <h3 onclick="openQuickView(${product.id})" class="font-bold text-base cursor-pointer hover:text-amber-500">${product.name}</h3>
+                                <div class="flex flex-wrap gap-1.5 mt-3">
+                                    ${product.quickSpecs.map(s => `<span class="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[11px] font-mono">${s}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
+                            <span class="text-lg font-mono font-bold">$${product.price.toLocaleString()}</span>
+                            <button onclick="addToCart(${product.id})" class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-amber-500 font-semibold text-xs transition-colors flex items-center gap-1.5">
+                                <i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i> Add to Bag
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+            showToast(`Filtered catalog for ${label}`);
+        }
+
+        // ==========================================
+        // 6. WISHLIST FUNCTIONALITY
+        // ==========================================
+        function toggleWishlist(id) {
+            const idx = state.wishlist.indexOf(id);
+            const product = PRODUCTS.find(p => p.id === id);
+            if (idx > -1) {
+                state.wishlist.splice(idx, 1);
+                showToast(`Removed ${product.name} from wishlist`);
+            } else {
+                state.wishlist.push(id);
+                showToast(`Saved ${product.name} to wishlist`);
+            }
+            updateWishlistBadge();
+            renderCatalog();
+        }
+
+        function toggleWishlistView() {
+            state.wishlistOnly = !state.wishlistOnly;
+            updateCategoryPills();
+            updateWishlistNavStyle();
+            renderCatalog();
+            if (state.wishlistOnly) {
+                document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function updateWishlistBadge() {
+            const badge = document.getElementById('wishlist-badge');
+            badge.textContent = state.wishlist.length;
+            badge.classList.toggle('hidden', state.wishlist.length === 0);
+        }
+
+        function updateWishlistNavStyle() {
+            const btn = document.getElementById('wishlist-nav-btn');
+            if (state.wishlistOnly) {
+                btn.classList.add('border-rose-500', 'bg-rose-500/10');
+            } else {
+                btn.classList.remove('border-rose-500', 'bg-rose-500/10');
+            }
+        }
+
+        // ==========================================
+        // 7. QUICK VIEW MODAL
+        // ==========================================
+        function openQuickView(id) {
+            const product = PRODUCTS.find(p => p.id === id);
+            if (!product) return;
+
+            const isSaved = state.wishlist.includes(product.id);
+            const modal = document.getElementById('quick-view-modal');
+            const content = document.getElementById('quick-view-content');
+
+            const specRows = Object.entries(product.fullSpecs).map(([key, val]) => `
+                <div class="py-2.5 border-b border-zinc-100 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:justify-between gap-1 text-sm">
+                    <span class="text-zinc-500 dark:text-zinc-400 font-medium">${key}</span>
+                    <span class="font-mono text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 sm:text-right">${val}</span>
+                </div>
+            `).join('');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                    <!-- Left Visual Stage -->
+                    <div class="md:col-span-5 rounded-2xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 flex flex-col items-center justify-center min-h-[260px]">
+                        <span class="self-start px-2.5 py-1 rounded-md bg-zinc-900 dark:bg-zinc-800 text-amber-400 text-[10px] font-mono uppercase mb-4">
+                            ${product.category} · ${product.subType}
+                        </span>
+                        <div class="my-4 scale-125">
+                            ${getProductIllustration(product.svgType)}
+                        </div>
+                        <div class="mt-6 flex items-center gap-2 text-xs font-mono text-zinc-500">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-500"></i>
+                            <span>MTF Bench Verified · 2-Yr Warranty</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Technical Breakdown -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div>
+                            <div class="flex items-center gap-2 text-xs font-mono text-amber-600 dark:text-amber-400 uppercase">
+                                <span>${product.brand}</span>
+                                <span>·</span>
+                                <span>★ ${product.rating} (${product.reviews} Verified Reviews)</span>
+                            </div>
+                            <h2 class="text-2xl font-bold mt-1">${product.name}</h2>
+                            <div class="text-2xl font-mono font-bold mt-2">$${product.price.toLocaleString()}</div>
+                        </div>
+
+                        <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                            ${product.description}
+                        </p>
+
+                        <div>
+                            <h4 class="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Technical Specifications</h4>
+                            <div class="border-t border-zinc-100 dark:border-zinc-800">
+                                ${specRows}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <button onclick="addToCart(${product.id}); closeQuickView();" class="flex-1 py-3.5 px-5 rounded-xl bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 font-semibold text-sm hover:opacity-95 transition-opacity flex items-center justify-center gap-2">
+                                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                <span>Add to Equipment Bag — $${product.price.toLocaleString()}</span>
+                            </button>
+                            <button onclick="toggleWishlist(${product.id}); openQuickView(${product.id});" class="p-3.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                                <i data-lucide="heart" class="w-5 h-5 ${isSaved ? 'fill-rose-500 text-rose-500' : 'text-zinc-500'}"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 8. SHOPPING CART DRAWER & PROMO LOGIC
+        // ==========================================
+        function addToCart(id) {
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id, qty: 1 });
+            }
+            const product = PRODUCTS.find(p => p.id === id);
+            updateCartUI();
+            showToast(`Added "${product.name}" to your bag`);
+        }
+
+        function addBundleToCart(ids, bundleName) {
+            ids.forEach(id => {
+                const existing = state.cart.find(item => item.id === id);
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    state.cart.push({ id, qty: 1 });
+                }
+            });
+            updateCartUI();
+            openCartDrawer();
+            showToast(`Added "${bundleName}" items to bag`);
+        }
+
+        function updateItemQty(id, delta) {
+            const idx = state.cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) {
+                state.cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input');
+            const feedback = document.getElementById('promo-feedback');
+            const code = input.value.trim().toUpperCase();
+
+            feedback.classList.remove('hidden', 'text-emerald-500', 'text-rose-500');
+
+            if (code === 'LUMEN10' || code === 'OPTICS10') {
+                state.promoCode = code;
+                state.discountRate = 0.10;
+                feedback.textContent = `✓ Code ${code} applied: 10% Studio Discount unlocked.`;
+                feedback.classList.add('text-emerald-500');
+                showToast(`Promo code ${code} applied (10% off)`);
+            } else if (code === 'LUMEN15') {
+                state.promoCode = code;
+                state.discountRate = 0.15;
+                feedback.textContent = `✓ VIP Code ${code} applied: 15% Gallery Discount unlocked.`;
+                feedback.classList.add('text-emerald-500');
+                showToast(`VIP code ${code} applied (15% off)`);
+            } else {
+                state.promoCode = null;
+                state.discountRate = 0;
+                feedback.textContent = `Invalid promo code. Try LUMEN10 for 10% off.`;
+                feedback.classList.add('text-rose-500');
+            }
+            updateCartUI();
+        }
+
+        function calculateCartTotals() {
+            const subtotal = state.cart.reduce((sum, item) => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                return sum + (product ? product.price * item.qty : 0);
+            }, 0);
+
+            const discount = subtotal * state.discountRate;
+            const discountedSubtotal = subtotal - discount;
+            const shipping = subtotal === 0 ? 0 : (discountedSubtotal >= 499 ? 0 : 25);
+            const tax = discountedSubtotal * 0.08;
+            const total = discountedSubtotal + tax + shipping;
+
+            return { subtotal, discount, shipping, tax, total };
+        }
+
+        function updateCartUI() {
+            const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalCount;
+            document.getElementById('drawer-item-count').textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'}`;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-14 h-14 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-400 mb-3">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-base">Your equipment bag is empty</h4>
+                        <p class="text-xs text-zinc-500 max-w-xs mt-1 mb-5">Explore our calibrated mirrorless bodies, prime optics, and carbon tripods.</p>
+                        <button onclick="closeCartDrawer()" class="px-4 py-2 rounded-xl bg-zinc-900 dark:bg-amber-500 text-white dark:text-zinc-950 text-xs font-semibold">
+                            Browse Optical Catalog
+                        </button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = state.cart.map(item => {
+                    const product = PRODUCTS.find(p => p.id === item.id);
+                    if (!product) return '';
+                    return `
+                        <div class="flex gap-3.5 p-3 rounded-2xl bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200/80 dark:border-zinc-800">
+                            <div class="w-20 h-20 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200/60 dark:border-zinc-800 flex items-center justify-center shrink-0 p-1.5">
+                                <div class="scale-50">${getProductIllustration(product.svgType)}</div>
+                            </div>
+                            <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div>
+                                        <span class="text-[10px] font-mono text-zinc-400 uppercase">${product.brand}</span>
+                                        <h4 class="text-sm font-bold leading-tight truncate max-w-[200px]">${product.name}</h4>
+                                    </div>
+                                    <button onclick="removeFromCart(${product.id})" title="Remove item" class="text-zinc-400 hover:text-rose-500 transition-colors">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <div class="flex items-center justify-between mt-2">
+                                    <div class="inline-flex items-center rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800">
+                                        <button onclick="updateItemQty(${product.id}, -1)" class="px-2 py-1 text-xs hover:text-amber-500 font-bold">−</button>
+                                        <span class="px-2.5 py-1 text-xs font-mono font-semibold">${item.qty}</span>
+                                        <button onclick="updateItemQty(${product.id}, 1)" class="px-2 py-1 text-xs hover:text-amber-500 font-bold">+</button>
+                                    </div>
+                                    <span class="font-mono font-bold text-sm">$${(product.price * item.qty).toLocaleString()}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Update Totals & Shipping Progress
+            const { subtotal, discount, shipping, tax, total } = calculateCartTotals();
+            const threshold = 499;
+            const progress = Math.min(100, Math.round((subtotal / threshold) * 100));
+
+            document.getElementById('shipping-progress-bar').style.width = `${progress}%`;
+            document.getElementById('shipping-percent').textContent = `${progress}%`;
+            document.getElementById('shipping-status-text').textContent = subtotal >= threshold
+                ? "✓ Unlocked Complimentary Insured Express Courier"
+                : `Add $${(threshold - subtotal).toLocaleString()} more for free insured shipping`;
+
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            
+            const discountRow = document.getElementById('discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('discount-code-label').textContent = state.promoCode;
+                document.getElementById('cart-discount').textContent = `-$${discount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('cart-tax').textContent = `$${tax.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? "FREE" : `$${shipping.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            lucide.createIcons();
+        }
+
+        function openCartDrawer() {
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 9. CHECKOUT FLOW & UTILITIES
+        // ==========================================
+        function openCheckoutModal() {
+            const { total } = calculateCartTotals();
+            document.getElementById('checkout-modal-total').textContent = `$${total.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            closeCartDrawer();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+            const randomRef = `#LMN-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('order-ref-number').textContent = randomRef;
+            document.getElementById('checkout-form-view').classList.add('hidden');
+            document.getElementById('checkout-success-view').classList.remove('hidden');
+
+            // Clear cart after successful checkout
+            state.cart = [];
+            state.promoCode = null;
+            state.discountRate = 0;
+            updateCartUI();
+            lucide.createIcons();
+        }
+
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('newsletter-email');
+            showToast(`Subscribed ${input.value} to Lumen Optical Dispatches`);
+            input.value = '';
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeQuickView();
+                closeCartDrawer();
+                closeCheckoutModal();
+            }
+        });
+
+        // ==========================================
+        // 10. INITIALIZE STOREFRONT ON LOAD
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateWishlistBadge();
+            renderCatalog();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
